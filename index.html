@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FerreEléctrica Yandrami - Catálogo</title>
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="description" content="Catálogo digital de FerreEléctrica Yandrami">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #1A1A1A;
+            --accent: #FFD166;
+            --light: #F8F9FA;
+            --dark: #2D2D2D;
+            --gray: #6C757D;
+            --success: #06D6A0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--secondary) 0%, #2D2D2D 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Patrón de fondo elegante */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 209, 102, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Pantalla de inicio */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .logo-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .logo-circle {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+        }
+        
+        .logo-circle i {
+            font-size: 4rem;
+            color: white;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+        
+        .brand-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+        
+        .brand-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .app-description {
+            max-width: 600px;
+            margin-bottom: 50px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0 10px;
+        }
+        
+        .access-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .access-btn {
+            flex: 1;
+            min-width: 250px;
+            padding: 25px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .access-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+        
+        .developer-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2A2A2A 100%);
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .client-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .access-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+        }
+        
+        .access-btn i {
+            font-size: 2.5rem;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .access-btn span {
+            font-size: 1.3rem;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .access-btn small {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 400;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .install-btn-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .install-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, #FFB347 100%);
+            color: var(--secondary);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 15px rgba(255, 209, 102, 0.3);
+        }
+        
+        .install-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(255, 209, 102, 0.4);
+        }
+        
+        /* Ocultar pantallas por defecto */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2A2A2A 100%);
+            color: white;
+            border: 1px solid var(--primary);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateX(-5px);
+        }
+        
+        /* Catálogo de clientes */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255, 107, 53, 0.5);
+        }
+        
+        .product-img {
+            height: 220px;
+            width: 100%;
+            background-color: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gray);
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(26, 26, 26, 0.9) 100%);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .product-model {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .whatsapp-btn {
+            width: 100%;
+            background: linear-gradient(to right, #25D366, #1EBEA5);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .whatsapp-btn:hover {
+            background: linear-gradient(to right, #1EBEA5, #25D366);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Panel de administración */
+        .admin-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .config-section, .add-product-form, .current-products {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--accent);
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #05B888);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(to right, #05B888, var(--success));
+            transform: translateY(-3px);
+        }
+        
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .admin-product-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .admin-product-card:hover {
+            background: rgba(255, 107, 53, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to right, var(--accent), #FFB347);
+            color: var(--secondary);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, #EF476F, #D43A5F);
+            color: white;
+        }
+        
+        .phone-config {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        /* Notificación de instalación */
+        .install-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #2A2A2A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .install-notification.show {
+            display: block;
+            animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .access-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .access-btn {
+                width: 100%;
+                min-width: unset;
+            }
+            
+            .catalog, .product-list {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .brand-name {
+                font-size: 2.2rem;
+            }
+            
+            .phone-config {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .catalog, .product-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .brand-name {
+                font-size: 1.8rem;
+            }
+            
+            .app-description {
+                font-size: 1rem;
+            }
+            
+            .product-img {
+                height: 200px;
+            }
+            
+            .config-section, .add-product-form, .current-products {
+                padding: 20px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Patrón de fondo -->
+    <div class="background-pattern"></div>
+    
+    <!-- Pantalla de inicio -->
+    <div class="start-screen container" id="startScreen">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h1 class="brand-name">FerreEléctrica Yandrami</h1>
+            <div class="brand-subtitle">Soluciones Eléctricas y Ferretería</div>
+        </div>
+        
+        <p class="app-description">
+            Catálogo digital de productos eléctricos y ferretería. Nuestros clientes pueden ver precios y realizar pedidos directamente por WhatsApp.
+        </p>
+        
+        <div class="access-buttons">
+            <button class="access-btn developer-btn fade-in" id="developerBtn">
+                <i class="fas fa-user-cog"></i>
+                <span>Acceso Administrador</span>
+                <small>Gestión de productos y configuración</small>
+            </button>
+            
+            <button class="access-btn client-btn fade-in" id="clientBtn">
+                <i class="fas fa-users"></i>
+                <span>Acceso Clientes</span>
+                <small>Ver catálogo y realizar pedidos</small>
+            </button>
+        </div>
+        
+        <div class="install-btn-container">
+            <button class="install-btn" id="installBtn">
+                <i class="fas fa-download"></i>
+                Instalar App en el Teléfono
+            </button>
+        </div>
+    </div>
+    
+    <!-- Pantalla de clientes -->
+    <div class="screen container" id="clientScreen">
+        <div class="header">
+            <div class="header-brand">
+                <div class="header-logo">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h1>Catálogo de Productos</h1>
+            </div>
+            <button class="back-btn" id="backFromClient">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+        </div>
+        
+        <div id="catalogContainer" class="catalog">
+            <!-- Los productos se cargarán aquí -->
+        </div>
+    </div>
+    
+    <!-- Pantalla de administrador -->
+    <div class="screen container" id="developerScreen">
+        <div class="header">
+            <div class="header-brand">
+                <div class="header-logo">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <h1>Panel de Administración</h1>
+            </div>
+            <button class="back-btn" id="backFromDeveloper">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+        </div>
+        
+        <div class="admin-panel">
+            <div class="config-section">
+                <h2 class="section-title"><i class="fas fa-cog"></i> Configuración de WhatsApp</h2>
+                <p>Configura el número de WhatsApp donde los clientes enviarán sus pedidos.</p>
+                
+                <div class="form-group">
+                    <label for="whatsappNumber">Número de WhatsApp (con código de país):</label>
+                    <div class="phone-config">
+                        <input type="tel" id="whatsappNumber" class="form-control" placeholder="Ej: 521234567890" value="521234567890">
+                        <button class="btn btn-success" id="savePhoneBtn">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                    </div>
+                    <small style="color: rgba(255,255,255,0.6);">Nota: Incluye el código de país sin el signo "+". Ej: Para México: 521234567890</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Número actual configurado:</label>
+                    <div class="current-phone-display">
+                        <strong id="currentPhoneDisplay" style="color: var(--accent);">521234567890</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-product-form">
+                <h2 class="section-title"><i class="fas fa-plus-circle"></i> Agregar Nuevo Producto</h2>
+                
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto:</label>
+                    <input type="text" id="productName" class="form-control" placeholder="Ej: Cable Eléctrico Calibre 12">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productModel">Modelo o Código:</label>
+                    <input type="text" id="productModel" class="form-control" placeholder="Ej: CABLE-12-100M">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Descripción:</label>
+                    <textarea id="productDescription" class="form-control" placeholder="Describe las características del producto"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Precio (MXN):</label>
+                    <input type="number" id="productPrice" class="form-control" placeholder="Ej: 1250" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">URL de la Imagen:</label>
+                    <input type="text" id="productImage" class="form-control" placeholder="https://ejemplo.com/imagen.jpg">
+                    <small style="color: rgba(255,255,255,0.6);">Puedes subir la imagen a un servicio como Imgur o Google Drive y pegar el enlace aquí.</small>
+                </div>
+                
+                <button class="btn btn-primary" id="addProductBtn">
+                    <i class="fas fa-save"></i> Agregar Producto
+                </button>
+            </div>
+            
+            <div class="current-products">
+                <h2 class="section-title"><i class="fas fa-boxes"></i> Productos Actuales</h2>
+                <p>Lista de productos en el catálogo. Puedes editarlos o eliminarlos.</p>
+                
+                <div id="productList" class="product-list">
+                    <!-- Los productos existentes se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notificación de instalación -->
+    <div class="install-notification" id="installNotification">
+        <h3 style="color: var(--accent); margin-bottom: 10px;">
+            <i class="fas fa-download"></i> Instalar App
+        </h3>
+        <p style="margin-bottom: 15px;">¿Deseas instalar FerreEléctrica Yandrami en tu teléfono para acceso rápido?</p>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-success" id="installConfirmBtn" style="flex: 1;">
+                <i class="fas fa-check"></i> Instalar
+            </button>
+            <button class="btn" id="installCancelBtn" style="flex: 1; background: rgba(255,255,255,0.1); color: white;">
+                <i class="fas fa-times"></i> Cancelar
+            </button>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script>
+        // Datos iniciales - productos de ejemplo para ferretería eléctrica
+        let products = [
+            {
+                id: 1,
+                name: "Cable Eléctrico Calibre 12",
+                model: "CABLE-12-100M",
+                description: "Cable THHW calibre 12, 100 metros, para instalaciones eléctricas residenciales e industriales.",
+                price: 1850.00,
+                image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "Interruptor Termomagnético 20A",
+                model: "INT-TM-20A",
+                description: "Interruptor termomagnético de 20 amperes, 1 polo, para protección de circuitos eléctricos.",
+                price: 280.00,
+                image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "Panel de Distribución 12 Circuitos",
+                model: "PANEL-12C",
+                description: "Panel de distribución con capacidad para 12 circuitos, incluye barra colectora y aislante.",
+                price: 1250.00,
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "Taladro Percutor 750W",
+                model: "TAL-PERC-750",
+                description: "Taladro percutor profesional de 750W, con velocidad variable y función de impacto.",
+                price: 1450.00,
+                image: "https://images.unsplash.com/photo-1572981779307-38b8cabb2406?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "Multímetro Digital Profesional",
+                model: "MULTI-DIG-PRO",
+                description: "Multímetro digital con pantalla LCD, mide voltaje, corriente, resistencia y continuidad.",
+                price: 850.00,
+                image: "https://images.unsplash.com/photo-1581093450795-2c1d5d0e1f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "Juego de Destornilladores Aislados",
+                model: "DEST-AIS-8P",
+                description: "Juego de 8 destornilladores aislados 1000V, punta plana y cruz, mango ergonómico.",
+                price: 450.00,
+                image: "https://images.unsplash.com/photo-1581235720854-0e9a03d9e03a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // Número de WhatsApp configurado
+        let whatsappNumber = "521234567890";
+
+        // Referencias a elementos del DOM
+        const startScreen = document.getElementById('startScreen');
+        const clientScreen = document.getElementById('clientScreen');
+        const developerScreen = document.getElementById('developerScreen');
+        const clientBtn = document.getElementById('clientBtn');
+        const developerBtn = document.getElementById('developerBtn');
+        const backFromClient = document.getElementById('backFromClient');
+        const backFromDeveloper = document.getElementById('backFromDeveloper');
+        const catalogContainer = document.getElementById('catalogContainer');
+        const productList = document.getElementById('productList');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const savePhoneBtn = document.getElementById('savePhoneBtn');
+        const currentPhoneDisplay = document.getElementById('currentPhoneDisplay');
+        const whatsappNumberInput = document.getElementById('whatsappNumber');
+        const installBtn = document.getElementById('installBtn');
+        const installNotification = document.getElementById('installNotification');
+        const installConfirmBtn = document.getElementById('installConfirmBtn');
+        const installCancelBtn = document.getElementById('installCancelBtn');
+
+        // Variable para el evento de instalación
+        let deferredPrompt;
+
+        // Mostrar pantalla de clientes
+        clientBtn.addEventListener('click', () => {
+            startScreen.style.display = 'none';
+            clientScreen.style.display = 'block';
+            renderCatalog();
+        });
+
+        // Mostrar pantalla de administrador
+        developerBtn.addEventListener('click', () => {
+            startScreen.style.display = 'none';
+            developerScreen.style.display = 'block';
+            renderAdminProducts();
+        });
+
+        // Volver al inicio desde clientes
+        backFromClient.addEventListener('click', () => {
+            clientScreen.style.display = 'none';
+            startScreen.style.display = 'flex';
+        });
+
+        // Volver al inicio desde administrador
+        backFromDeveloper.addEventListener('click', () => {
+            developerScreen.style.display = 'none';
+            startScreen.style.display = 'flex';
+        });
+
+        // Guardar número de WhatsApp
+        savePhoneBtn.addEventListener('click', () => {
+            const newNumber = whatsappNumberInput.value.trim();
+            if (newNumber) {
+                whatsappNumber = newNumber;
+                currentPhoneDisplay.textContent = newNumber;
+                showNotification('Número de WhatsApp actualizado correctamente.');
+                // Guardar en localStorage
+                localStorage.setItem('ferreYandramiWhatsApp', newNumber);
+            } else {
+                showNotification('Por favor, ingresa un número válido.', 'error');
+            }
+        });
+
+        // Cargar número de WhatsApp guardado
+        function loadWhatsAppNumber() {
+            const savedNumber = localStorage.getItem('ferreYandramiWhatsApp');
+            if (savedNumber) {
+                whatsappNumber = savedNumber;
+                whatsappNumberInput.value = savedNumber;
+                currentPhoneDisplay.textContent = savedNumber;
+            }
+        }
+
+        // Agregar nuevo producto
+        addProductBtn.addEventListener('click', () => {
+            const name = document.getElementById('productName').value.trim();
+            const model = document.getElementById('productModel').value.trim();
+            const description = document.getElementById('productDescription').value.trim();
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value.trim();
+
+            if (!name || !description || !price) {
+                showNotification('Por favor completa al menos nombre, descripción y precio.', 'error');
+                return;
+            }
+
+            const newProduct = {
+                id: Date.now(), // ID único basado en timestamp
+                name,
+                model: model || "Sin modelo",
+                description,
+                price: price.toFixed(2),
+                image: image || "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+            };
+
+            products.push(newProduct);
+            
+            // Limpiar formulario
+            document.getElementById('productName').value = '';
+            document.getElementById('productModel').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            
+            // Actualizar listas
+            renderAdminProducts();
+            
+            // Guardar en localStorage
+            saveProductsToStorage();
+            
+            showNotification('Producto agregado correctamente al catálogo.');
+        });
+
+        // Renderizar catálogo para clientes
+        function renderCatalog() {
+            catalogContainer.innerHTML = '';
+            
+            if (products.length === 0) {
+                catalogContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: rgba(255,255,255,0.6); background: rgba(42,42,42,0.5); border-radius: 15px; border: 2px dashed rgba(255,107,53,0.3);"><i class="fas fa-box-open" style="font-size: 3rem; margin-bottom: 20px; display: block; color: rgba(255,107,53,0.5);"></i><h3>No hay productos en el catálogo</h3><p>Por favor, contacta al administrador</p></div>';
+                return;
+            }
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card fade-in';
+                
+                const message = `Hola, me interesa el producto: ${product.name} (Modelo: ${product.model}). Precio: $${product.price}. Me gustaría realizar un pedido.`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` : 
+                            `<i class="fas fa-bolt"></i>`
+                        }
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-model">Código: ${product.model}</div>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">$${product.price} MXN</div>
+                        <a href="${whatsappLink}" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+                        </a>
+                    </div>
+                `;
+                
+                catalogContainer.appendChild(productCard);
+            });
+        }
+
+        // Renderizar productos en panel de administración
+        function renderAdminProducts() {
+            productList.innerHTML = '';
+            
+            if (products.length === 0) {
+                productList.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); border-radius: 10px; border: 2px dashed rgba(255,107,53,0.3);"><i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 15px; display: block; color: rgba(255,107,53,0.5);"></i><p>No hay productos en el catálogo. Agrega el primero usando el formulario superior.</p></div>';
+                return;
+            }
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'admin-product-card fade-in';
+                
+                productCard.innerHTML = `
+                    <h4 style="color: white; margin-bottom: 10px;">${product.name}</h4>
+                    <p><strong style="color: var(--accent);">Código:</strong> ${product.model}</p>
+                    <p><strong style="color: var(--accent);">Precio:</strong> $${product.price} MXN</p>
+                    <div class="product-actions">
+                        <button class="btn btn-warning edit-btn" data-id="${product.id}">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-danger delete-btn" data-id="${product.id}">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                
+                productList.appendChild(productCard);
+            });
+            
+            // Añadir event listeners a botones de editar y eliminar
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    editProduct(productId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    deleteProduct(productId);
+                });
+            });
+        }
+
+        // Editar producto
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            // Llenar formulario con datos del producto
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productModel').value = product.model;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productImage').value = product.image;
+            
+            // Eliminar producto antiguo
+            products = products.filter(p => p.id !== id);
+            
+            // Actualizar listas
+            renderAdminProducts();
+            saveProductsToStorage();
+            
+            showNotification('Producto cargado para edición. Modifica los campos y haz clic en "Agregar Producto" para guardar los cambios.');
+        }
+
+        // Eliminar producto
+        function deleteProduct(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este producto?')) {
+                products = products.filter(p => p.id !== id);
+                renderAdminProducts();
+                saveProductsToStorage();
+                showNotification('Producto eliminado correctamente.');
+            }
+        }
+
+        // Guardar productos en localStorage
+        function saveProductsToStorage() {
+            localStorage.setItem('ferreYandramiProducts', JSON.stringify(products));
+        }
+
+        // Cargar productos desde localStorage
+        function loadProductsFromStorage() {
+            const savedProducts = localStorage.getItem('ferreYandramiProducts');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+            }
+        }
+
+        // Mostrar notificación
+        function showNotification(message, type = 'success') {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? 'linear-gradient(135deg, #EF476F, #D43A5F)' : 'linear-gradient(135deg, var(--primary), var(--primary-dark))'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse forwards';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // Funcionalidad PWA - Instalación
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevenir que el navegador muestre el prompt automáticamente
+            e.preventDefault();
+            // Guardar el evento para usarlo después
+            deferredPrompt = e;
+            // Mostrar botón de instalación
+            installBtn.style.display = 'flex';
+        });
+
+        // Botón de instalación
+        installBtn.addEventListener('click', () => {
+            if (deferredPrompt) {
+                // Mostrar el prompt de instalación
+                deferredPrompt.prompt();
+                
+                // Esperar a que el usuario responda
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showNotification('¡Aplicación instalada correctamente!');
+                    } else {
+                        showNotification('Instalación cancelada.', 'error');
+                    }
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                });
+            }
+        });
+
+        // Mostrar notificación de instalación automática después de un tiempo
+        setTimeout(() => {
+            if (deferredPrompt && !localStorage.getItem('installPromptShown')) {
+                installNotification.classList.add('show');
+                localStorage.setItem('installPromptShown', 'true');
+            }
+        }, 5000);
+
+        // Confirmar instalación desde notificación
+        installConfirmBtn.addEventListener('click', () => {
+            installNotification.classList.remove('show');
+            installBtn.click();
+        });
+
+        // Cancelar instalación desde notificación
+        installCancelBtn.addEventListener('click', () => {
+            installNotification.classList.remove('show');
+        });
+
+        // Verificar si la app está instalada
+        window.addEventListener('appinstalled', () => {
+            showNotification('¡FerreEléctrica Yandrami se ha instalado correctamente!');
+            installBtn.style.display = 'none';
+            installNotification.classList.remove('show');
+        });
+
+        // Inicializar la aplicación
+        function initApp() {
+            // Cargar datos guardados
+            loadProductsFromStorage();
+            loadWhatsAppNumber();
+            
+            // Mostrar pantalla de inicio
+            startScreen.style.display = 'flex';
+            clientScreen.style.display = 'none';
+            developerScreen.style.display = 'none';
+            
+            // Verificar si es PWA
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                installBtn.style.display = 'none';
+            }
+            
+            // Agregar Font Awesome para WhatsApp
+            const faScript = document.createElement('script');
+            faScript.src = 'https://kit.fontawesome.com/a076d05399.js';
+            faScript.crossOrigin = 'anonymous';
+            document.head.appendChild(faScript);
+        }
+
+        // Iniciar la aplicación cuando se carga la página
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+    
+    <!-- Service Worker y Manifest para PWA -->
+    <script>
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(registration => {
+                    console.log('ServiceWorker registrado con éxito: ', registration.scope);
+                }).catch(err => {
+                    console.log('Error al registrar ServiceWorker: ', err);
+                });
+            });
+        }
+
+        // Crear archivo manifest.json dinámicamente
+        const manifest = {
+            "name": "FerreEléctrica Yandrami",
+            "short_name": "Yandrami",
+            "description": "Catálogo digital de FerreEléctrica Yandrami",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#1A1A1A",
+            "theme_color": "#FF6B35",
+            "orientation": "portrait",
+            "icons": [
+                {
+                    "src": "https://img.icons8.com/color/96/000000/electrical.png",
+                    "sizes": "96x96",
+                    "type": "image/png"
+                },
+                {
+                    "src": "https://img.icons8.com/color/144/000000/electrical.png",
+                    "sizes": "144x144",
+                    "type": "image/png"
+                },
+                {
+                    "src": "https://img.icons8.com/color/192/000000/electrical.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                },
+                {
+                    "src": "https://img.icons8.com/color/512/000000/electrical.png",
+                    "sizes": "512x512",
+                    "type": "image/png"
+                }
+            ]
+        };
+
+        // Crear link para manifest
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
